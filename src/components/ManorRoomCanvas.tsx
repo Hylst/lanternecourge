@@ -58,11 +58,11 @@ export const ManorRoomCanvas: React.FC<ManorRoomCanvasProps> = ({
     }
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const updatePointer = (clientX: number, clientY: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const pxX = e.clientX - rect.left;
-    const pxY = e.clientY - rect.top;
+    const pxX = clientX - rect.left;
+    const pxY = clientY - rect.top;
     const x = Math.max(0, Math.min(100, (pxX / rect.width) * 100));
     const y = Math.max(0, Math.min(100, (pxY / rect.height) * 100));
 
@@ -83,6 +83,15 @@ export const ManorRoomCanvas: React.FC<ManorRoomCanvasProps> = ({
         onDiscoverRune('skull');
       }
     }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    updatePointer(e.clientX, e.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (touch) updatePointer(touch.clientX, touch.clientY);
   };
 
   // Compute dynamic spotlight radius based on candleLife
@@ -121,6 +130,7 @@ export const ManorRoomCanvas: React.FC<ManorRoomCanvasProps> = ({
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
+      onTouchMove={handleTouchMove}
       className="relative w-full h-full overflow-hidden bg-[#070609] select-none cursor-none"
     >
       {/* ===================================================================== */}
