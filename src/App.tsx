@@ -43,7 +43,7 @@ export function App() {
     "La lourde porte de chêne vient de claquer derrière vous. Dans l'obscurité glaciale du manoir, votre unique source de lumière est cette Lanterne de Courge dont la bougie fond inexorablement. Promenez son faisceau sur les meubles du salon pour trouver des allumettes soufrées et la Clé Maîtresse de la sortie."
   );
   const [narrativeSubtext, setNarrativeSubtext] = useState<string | null>(
-    'Déplacez la souris pour éclairer la pièce et cliquez sur les éléments révélés.'
+    'Déplacez la souris ou le doigt pour éclairer la pièce, puis touchez les éléments révélés.'
   );
 
   // Modals & Settings
