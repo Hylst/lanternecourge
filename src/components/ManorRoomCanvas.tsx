@@ -855,6 +855,8 @@ export const ManorRoomCanvas: React.FC<ManorRoomCanvasProps> = ({
         return (
           <button
             key={spot.id}
+            type="button"
+            aria-label={spot.title}
             onClick={(e) => handleHotspotClick(spot.id, spot.xPercent, spot.yPercent, e)}
             onMouseEnter={() => setHoveredHotspot(spot.id)}
             onMouseLeave={() => setHoveredHotspot(null)}
